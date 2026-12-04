@@ -1,0 +1,27 @@
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+  navLinks.classList.toggle("show");
+});
+
+// Close menu after clicking a link
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("show");
+  });
+});
+
+// Contact form
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+
+  document.getElementById("formStatus").textContent =
+    "Thank you, " + name + "! Your form is ready.";
+
+  this.reset();
+});
